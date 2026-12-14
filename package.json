@@ -23,11 +23,13 @@
 	"scripts": {
 		"ref-uis:clean": "npm -w ref-uis run clean",
 		"ref-uis:ci": "npm -w ref-uis run ci",
+		"ref-uis:run": "npm -w ref-uis run run",
 		"ref-uis:version": "npm -w ref-uis version patch",
 		"myWebUI:clean": "npm -w myWebUI run clean",
 		"myWebUI:ci": "npm -w myWebUI run ci",
 		"myWebUI:version": "npm -w myWebUI version patch",
 		"ci": "run-s myWebUI:ci ref-uis:ci",
+		"run": "run-s ref-uis:run",
 		"clean-root": "rimraf tmp output output2 build",
 		"clean": "run-s clean-root ref-uis:clean myWebUI:clean",
 		"versions": "run-s ref-uis:version myWebUI:version",
@@ -36,8 +38,6 @@
 	},
 	"devDependencies": {
 		"npm-run-all2": "^9.1.0",
-		"rimraf": "^6.1.5",
-		"serve": "^14.2.8",
-		"typedoc": "^0.28.20"
+		"rimraf": "^6.1.5"
 	}
 }
